@@ -216,12 +216,12 @@
                             <td class="text-center">
 
                                 <div class="assignment-actions">
-                                    <a href="/teacher/assignment/lesson-opening/{{assignmentId}}" class="data-action data-action--lesson-opening"
-                                        title="Mở buổi học">
+                                    <a href="/teacher/assignment/lesson-opening/{{assignmentId}}"
+                                        class="data-action data-action--lesson-opening" title="Mở buổi học">
                                         <i class="fa-light fa-check"></i>
                                     </a>
-                                    <a href="/teacher/assignment/edit/{{assignmentId}}" class="data-action data-action--edit"
-                                        title="Chỉnh sửa bài tập">
+                                    <a href="/teacher/assignment/edit/{{assignmentId}}"
+                                        class="data-action data-action--edit" title="Chỉnh sửa bài tập">
                                         <i class="fa-light fa-pen-to-square"></i>
                                     </a>
 
@@ -237,6 +237,10 @@
                                             <i class="fa-light fa-power-off"></i>
                                         </button>
 
+                                    </form>
+                                    <form method="get" action="/teacher/assignments/{{assignmentId}}/pdf/"
+                                        class="assignment-pdf-export-form">
+                                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-file"></i></button>
                                     </form>
 
                                 </div>

@@ -176,6 +176,45 @@ const assignmentApi = {
 
     return response.data;
   },
+  async getAssignmentPdf(req, assignmentId) {
+  try {
+    const response = await authenticatedApi.get(
+      req,
+      `/assignments/assignments/${encodeURIComponent(assignmentId)}/pdf/`,
+      {
+        responseType: "arraybuffer",
+      },
+    );
+
+    return response;
+  } catch (error) {
+    if (error.response) {
+      const contentType = error.response.headers?.["content-type"];
+
+      let errorMessage = error.response.data;
+
+      if (
+        error.response.data &&
+        (error.response.data instanceof ArrayBuffer ||
+          Buffer.isBuffer(error.response.data))
+      ) {
+        errorMessage = Buffer.from(
+          error.response.data
+        ).toString("utf-8");
+      }
+
+      console.error("PDF EXPORT ERROR:", {
+        status: error.response.status,
+        contentType,
+        data: errorMessage,
+      });
+    } else {
+      console.error("PDF EXPORT NETWORK ERROR:", error.message);
+    }
+
+    throw error;
+  }
+},
 };
 
 module.exports = assignmentApi;

@@ -1,3 +1,8 @@
+from __future__ import annotations
+
+from typing import Any
+
+from mongoengine.errors import InvalidQueryError, ValidationError
 from decimal import Decimal
 
 from apps.assignments.domain.repositories.assignment_repository import (
@@ -694,3 +699,24 @@ class MongoAssignmentRepository(
         entity = AssignmentMapper.to_entity(assignment_model)
 
         return entity
+
+
+    def get_assignment_for_pdf(
+    self,
+    *,
+    assignment_id: str,
+) -> Any | None:
+        assignment_id = (assignment_id or "").strip()
+
+        if not assignment_id:
+            return None
+
+        assignment = AssignmentModel.objects(
+            assignment_id=assignment_id,
+            is_active=True,
+        ).first()
+
+        if assignment is None:
+            return None
+
+        return assignment

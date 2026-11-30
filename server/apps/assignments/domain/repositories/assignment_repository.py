@@ -1,5 +1,9 @@
+from __future__ import annotations
 from abc import ABC, abstractmethod
 
+
+
+from typing import Any, Protocol
 from apps.assignments.domain.entities.assignment_entity import (
     Assignment,
 )
@@ -78,3 +82,5 @@ class AssignmentRepository(ABC):
         updated_at,
     ):
         pass
+    def get_assignment_for_pdf(self, *, assignment_id: str) -> Any | None:
+        ...

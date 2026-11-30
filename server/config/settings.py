@@ -34,7 +34,9 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-
+ASSIGNMENT_PDF_MODEL = (
+    "apps.assignments.infrastructure.persistence.models.assignment_model.AssignmentModel"
+)
 # =========================================================
 # APPLICATIONS
 # =========================================================

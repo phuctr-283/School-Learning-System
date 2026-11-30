@@ -3,656 +3,724 @@
    STUDENT ATTEMPT PAGE
    ========================================================= */
 
-.student-attempt-page {
-    --attempt-primary: #3b82c4;
-    --attempt-primary-dark: #2f6fa8;
-    --attempt-primary-light: #eaf4fb;
+    .student-attempt-page {
+        --attempt-primary: #3b82c4;
+        --attempt-primary-dark: #2f6fa8;
+        --attempt-primary-light: #eaf4fb;
 
-    --attempt-text: #172033;
-    --attempt-muted: #64748b;
-    --attempt-border: #e5e7eb;
-    --attempt-bg: #f5f7fa;
+        --attempt-text: #172033;
+        --attempt-muted: #64748b;
+        --attempt-border: #e5e7eb;
+        --attempt-bg: #f5f7fa;
 
-    min-height: 100vh;
-    padding: 30px;
-    box-sizing: border-box;
+        min-height: 100vh;
+        padding: 30px;
+        box-sizing: border-box;
 
-    background: var(--attempt-bg);
-    color: var(--attempt-text);
-}
+        background: var(--attempt-bg);
+        color: var(--attempt-text);
+    }
 
 
-/* =========================================================
+    /* =========================================================
    HEADER
    ========================================================= */
 
-.student-attempt-header {
-    margin-bottom: 26px;
-}
-
-.student-attempt-eyebrow {
-    margin-bottom: 7px;
-
-    color: var(--attempt-primary);
-
-    font-size: 11px;
-    font-weight: 800;
-
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.student-attempt-header h1 {
-    margin: 0;
-
-    color: var(--attempt-text);
-
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-.student-attempt-header p {
-    margin: 8px 0 0;
-
-    color: var(--attempt-muted);
-
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.student-attempt-header p span {
-    margin: 0 8px;
-
-    color: #cbd5e1;
-}
-
-
-/* =========================================================
-   SUMMARY
-   ========================================================= */
-
-.student-attempt-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-
-    gap: 14px;
-
-    margin-bottom: 28px;
-}
-
-.student-attempt-summary-card {
-    min-height: 92px;
-
-    padding: 18px 20px;
-
-    border: 1px solid var(--attempt-border);
-    border-radius: 14px;
-
-    background: #ffffff;
-
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
-
-    box-sizing: border-box;
-}
-
-.student-attempt-summary-card span {
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: var(--attempt-muted);
-
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.student-attempt-summary-card strong {
-    display: block;
-
-    color: var(--attempt-text);
-
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1;
-}
-
-
-/* Summary colors */
-
-.student-attempt-summary-card--waiting strong {
-    color: #d97706;
-}
-
-.student-attempt-summary-card--doing strong {
-    color: var(--attempt-primary);
-}
-
-.student-attempt-summary-card--done strong {
-    color: #16a34a;
-}
-
-
-/* =========================================================
-   MAIN TABLE CARD
-   ========================================================= */
-
-.student-attempt-card {
-    width: 100%;
-
-    overflow: hidden;
-
-    border: 1px solid var(--attempt-border);
-    border-radius: 16px;
-
-    background: #ffffff;
-
-    box-shadow:
-        0 4px 18px rgba(15, 23, 42, 0.035);
-}
-
-
-/* =========================================================
-   TABLE CARD HEADER
-   ========================================================= */
-
-.student-attempt-card__header {
-    min-height: 76px;
-
-    padding: 18px 22px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    border-bottom: 1px solid #edf0f3;
-
-    background: #ffffff;
-
-    box-sizing: border-box;
-}
-
-.student-attempt-card__header > div {
-    display: flex;
-    flex-direction: column;
-
-    gap: 4px;
-}
-
-.student-attempt-card__header h2 {
-    margin: 0;
-
-    color: var(--attempt-text);
-
-    font-size: 16px;
-    font-weight: 800;
-}
-
-.student-attempt-card__header span {
-    color: var(--attempt-muted);
-
-    font-size: 12px;
-    font-weight: 500;
-}
-
-
-/* =========================================================
-   TABLE WRAPPER
-   ========================================================= */
-
-.student-attempt-table-wrap {
-    width: 100%;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    background: #ffffff;
-}
-
-
-/* =========================================================
-   TABLE
-   ========================================================= */
-
-.student-attempt-table {
-    width: 100%;
-    min-width: 760px;
-
-    border-collapse: collapse;
-
-    table-layout: fixed;
-}
-
-
-/* Column widths */
-
-.student-attempt-table th:nth-child(1),
-.student-attempt-table td:nth-child(1) {
-    width: 7%;
-}
-
-.student-attempt-table th:nth-child(2),
-.student-attempt-table td:nth-child(2) {
-    width: 31%;
-}
-
-.student-attempt-table th:nth-child(3),
-.student-attempt-table td:nth-child(3) {
-    width: 20%;
-}
-
-.student-attempt-table th:nth-child(4),
-.student-attempt-table td:nth-child(4) {
-    width: 24%;
-}
-
-.student-attempt-table th:nth-child(5),
-.student-attempt-table td:nth-child(5) {
-    width: 18%;
-}
-
-
-/* =========================================================
-   TABLE HEADER
-   ========================================================= */
-
-.student-attempt-table thead {
-    background: #f8fafc;
-}
-
-.student-attempt-table th {
-    height: 44px;
-
-    padding: 0 20px;
-
-    color: #64748b;
-
-    font-size: 10px;
-    font-weight: 800;
-
-    letter-spacing: 0.05em;
-    text-align: left;
-    text-transform: uppercase;
-
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   TABLE BODY
-   ========================================================= */
-
-.student-attempt-table td {
-    height: 64px;
-
-    padding: 12px 20px;
-
-    border-top: 1px solid #edf0f3;
-
-    vertical-align: middle;
-
-    box-sizing: border-box;
-}
-
-.student-attempt-row {
-    background: #ffffff;
-
-    transition:
-        background 0.18s ease,
-        box-shadow 0.18s ease;
-}
-
-.student-attempt-row:hover {
-    background: #fafcff;
-}
-
-
-/* =========================================================
-   NUMBER
-   ========================================================= */
-
-.student-attempt-number {
-    color: #94a3b8;
-
-    font-size: 12px;
-    font-weight: 700;
-}
-
-
-/* =========================================================
-   STUDENT
-   ========================================================= */
-
-.student-info {
-    display: flex;
-    align-items: center;
-
-    gap: 11px;
-
-    min-width: 0;
-}
-
-.student-avatar {
-    width: 36px;
-    height: 36px;
-
-    flex: 0 0 36px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
-
-    color: var(--attempt-primary-dark);
-    background: var(--attempt-primary-light);
-
-    font-size: 13px;
-    font-weight: 800;
-
-    text-transform: uppercase;
-}
-
-.student-info__content {
-    min-width: 0;
-}
-
-.student-info__content strong {
-    display: block;
-
-    overflow: hidden;
-
-    color: #334155;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    line-height: 1.4;
-
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.student-id {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 5px 9px;
-
-    border: 1px solid #e7edf3;
-    border-radius: 7px;
-
-    color: #64748b;
-    background: #f8fafc;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   STATUS
-   ========================================================= */
-
-.attempt-status {
-    display: inline-flex;
-    align-items: center;
-
-    gap: 7px;
-
-    padding: 6px 10px;
-
-    border-radius: 7px;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    white-space: nowrap;
-}
-
-.attempt-status i {
-    font-size: 12px;
-}
-
-
-/* Chưa làm */
-
-.attempt-status--not-started {
-    color: #64748b;
-    background: #f8fafc;
-}
-
-.attempt-status--not-started i {
-    color: #94a3b8;
-}
-
-
-/* Đang làm */
-
-.attempt-status--in-progress {
-    color: #2563eb;
-    background: #eff6ff;
-}
-
-.attempt-status--in-progress i {
-    animation: attemptSpin 1.2s linear infinite;
-}
-
-
-/* Đã nộp */
-
-.attempt-status--submitted {
-    color: #b45309;
-    background: #fffbeb;
-}
-
-.attempt-status--submitted i {
-    color: #d97706;
-}
-
-
-/* Đã chấm */
-
-.attempt-status--graded {
-    color: #15803d;
-    background: #f0fdf4;
-}
-
-.attempt-status--graded i {
-    color: #16a34a;
-}
-
-
-/* =========================================================
-   SCORE
-   ========================================================= */
-
-.student-score {
-    display: inline-flex;
-    align-items: baseline;
-
-    gap: 3px;
-}
-
-.student-score strong {
-    color: var(--attempt-primary-dark);
-
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.student-score span {
-    color: #94a3b8;
-
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.student-score--empty {
-    color: #cbd5e1;
-
-    font-size: 16px;
-}
-
-
-/* =========================================================
-   EMPTY
-   ========================================================= */
-
-.student-attempt-empty {
-    height: 190px;
-
-    padding: 30px !important;
-
-    color: #94a3b8;
-
-    font-size: 13px;
-
-    text-align: center !important;
-    vertical-align: middle !important;
-}
-
-.student-attempt-empty i {
-    display: block;
-
-    margin-bottom: 10px;
-
-    color: #cbd5e1;
-
-    font-size: 28px;
-}
-
-
-/* =========================================================
-   ERROR
-   ========================================================= */
-
-.student-attempt-error {
-    padding: 15px 17px;
-
-    display: flex;
-    align-items: center;
-
-    gap: 9px;
-
-    border: 1px solid #fecaca;
-    border-radius: 12px;
-
-    color: #b91c1c;
-    background: #fef2f2;
-
-    font-size: 13px;
-}
-
-
-/* =========================================================
-   LOADING / SPINNER
-   ========================================================= */
-
-@keyframes attemptSpin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 1100px) {
-
-    .student-attempt-page {
-        padding: 24px;
-    }
-
-    .student-attempt-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-
-@media (max-width: 700px) {
-
-    .student-attempt-page {
-        padding: 18px;
-    }
-
-    .student-attempt-header h1 {
-        font-size: 23px;
-    }
-
-    .student-attempt-summary {
-        gap: 10px;
-        margin-bottom: 22px;
-    }
-
-    .student-attempt-summary-card {
-        min-height: 84px;
-
-        padding: 15px;
-    }
-
-    .student-attempt-summary-card strong {
-        font-size: 21px;
-    }
-
-    .student-attempt-card {
-        border-radius: 13px;
-    }
-
-    .student-attempt-card__header {
-        padding: 16px 17px;
-    }
-
-    .student-attempt-table th {
-        padding: 0 16px;
-    }
-
-    .student-attempt-table td {
-        padding: 12px 16px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .student-attempt-page {
-        padding: 14px;
-    }
-
-    .student-attempt-summary {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .student-attempt-summary-card {
-        padding: 13px;
-    }
-
-    .student-attempt-summary-card span {
-        font-size: 10px;
-    }
-
-    .student-attempt-summary-card strong {
-        font-size: 20px;
-    }
-
     .student-attempt-header {
-        margin-bottom: 20px;
+        margin-bottom: 26px;
+    }
+
+    .student-attempt-eyebrow {
+        margin-bottom: 7px;
+
+        color: var(--attempt-primary);
+
+        font-size: 11px;
+        font-weight: 800;
+
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
     }
 
     .student-attempt-header h1 {
-        font-size: 21px;
+        margin: 0;
+
+        color: var(--attempt-text);
+
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.3;
     }
 
     .student-attempt-header p {
+        margin: 8px 0 0;
+
+        color: var(--attempt-muted);
+
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .student-attempt-header p span {
+        margin: 0 8px;
+
+        color: #cbd5e1;
+    }
+
+
+    /* =========================================================
+   SUMMARY
+   ========================================================= */
+
+    .student-attempt-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 14px;
+
+        margin-bottom: 28px;
+    }
+
+    .student-attempt-summary-card {
+        min-height: 92px;
+
+        padding: 18px 20px;
+
+        border: 1px solid var(--attempt-border);
+        border-radius: 14px;
+
+        background: #ffffff;
+
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+
+        box-sizing: border-box;
+    }
+
+    .student-attempt-summary-card span {
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: var(--attempt-muted);
+
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .student-attempt-summary-card strong {
+        display: block;
+
+        color: var(--attempt-text);
+
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+
+    /* Summary colors */
+
+    .student-attempt-summary-card--waiting strong {
+        color: #d97706;
+    }
+
+    .student-attempt-summary-card--doing strong {
+        color: var(--attempt-primary);
+    }
+
+    .student-attempt-summary-card--done strong {
+        color: #16a34a;
+    }
+
+
+    /* =========================================================
+   MAIN TABLE CARD
+   ========================================================= */
+
+    .student-attempt-card {
+        width: 100%;
+
+        overflow: hidden;
+
+        border: 1px solid var(--attempt-border);
+        border-radius: 16px;
+
+        background: #ffffff;
+
+        box-shadow:
+            0 4px 18px rgba(15, 23, 42, 0.035);
+    }
+
+
+    /* =========================================================
+   TABLE CARD HEADER
+   ========================================================= */
+
+    .student-attempt-card__header {
+        min-height: 76px;
+
+        padding: 18px 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        border-bottom: 1px solid #edf0f3;
+
+        background: #ffffff;
+
+        box-sizing: border-box;
+    }
+
+    .student-attempt-card__header>div {
+        display: flex;
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .student-attempt-card__header h2 {
+        margin: 0;
+
+        color: var(--attempt-text);
+
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .student-attempt-card__header span {
+        color: var(--attempt-muted);
+
         font-size: 12px;
+        font-weight: 500;
+    }
+
+
+    /* =========================================================
+   TABLE WRAPPER
+   ========================================================= */
+
+    .student-attempt-table-wrap {
+        width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        background: #ffffff;
+    }
+
+
+    /* =========================================================
+   TABLE
+   ========================================================= */
+
+    .student-attempt-table {
+        width: 100%;
+        min-width: 760px;
+
+        border-collapse: collapse;
+
+        table-layout: fixed;
+    }
+
+
+    /* Column widths */
+
+    .student-attempt-table th:nth-child(1),
+    .student-attempt-table td:nth-child(1) {
+        width: 7%;
+    }
+
+    .student-attempt-table th:nth-child(2),
+    .student-attempt-table td:nth-child(2) {
+        width: 31%;
+    }
+
+    .student-attempt-table th:nth-child(3),
+    .student-attempt-table td:nth-child(3) {
+        width: 20%;
+    }
+
+    .student-attempt-table th:nth-child(4),
+    .student-attempt-table td:nth-child(4) {
+        width: 24%;
+    }
+
+    .student-attempt-table th:nth-child(5),
+    .student-attempt-table td:nth-child(5) {
+        width: 18%;
+    }
+
+
+    /* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+    .student-attempt-table thead {
+        background: #f8fafc;
+    }
+
+    .student-attempt-table th {
+        height: 44px;
+
+        padding: 0 20px;
+
+        color: #64748b;
+
+        font-size: 10px;
+        font-weight: 800;
+
+        letter-spacing: 0.05em;
+        text-align: left;
+        text-transform: uppercase;
+
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+    .student-attempt-table td {
+        height: 64px;
+
+        padding: 12px 20px;
+
+        border-top: 1px solid #edf0f3;
+
+        vertical-align: middle;
+
+        box-sizing: border-box;
+    }
+
+    .student-attempt-row {
+        background: #ffffff;
+
+        transition:
+            background 0.18s ease,
+            box-shadow 0.18s ease;
+    }
+
+    .student-attempt-row:hover {
+        background: #fafcff;
+    }
+
+
+    /* =========================================================
+   NUMBER
+   ========================================================= */
+
+    .student-attempt-number {
+        color: #94a3b8;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+   STUDENT
+   ========================================================= */
+
+    .student-info {
+        display: flex;
+        align-items: center;
+
+        gap: 11px;
+
+        min-width: 0;
+    }
+
+    .student-avatar {
+        width: 36px;
+        height: 36px;
+
+        flex: 0 0 36px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 10px;
+
+        color: var(--attempt-primary-dark);
+        background: var(--attempt-primary-light);
+
+        font-size: 13px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+    }
+
+    .student-info__content {
+        min-width: 0;
+    }
+
+    .student-info__content strong {
+        display: block;
+
+        overflow: hidden;
+
+        color: #334155;
+
+        font-size: 13px;
+        font-weight: 700;
+
+        line-height: 1.4;
+
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .student-id {
+        display: inline-flex;
+        align-items: center;
+
+        padding: 5px 9px;
+
+        border: 1px solid #e7edf3;
+        border-radius: 7px;
+
+        color: #64748b;
+        background: #f8fafc;
+
+        font-size: 11px;
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+   STATUS
+   ========================================================= */
+
+    .attempt-status {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 6px 10px;
+
+        border-radius: 7px;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+    .attempt-status i {
+        font-size: 12px;
+    }
+
+
+    /* Chưa làm */
+
+    .attempt-status--not-started {
+        color: #64748b;
+        background: #f8fafc;
+    }
+
+    .attempt-status--not-started i {
+        color: #94a3b8;
+    }
+
+
+    /* Đang làm */
+
+    .attempt-status--in-progress {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .attempt-status--in-progress i {
+        animation: attemptSpin 1.2s linear infinite;
+    }
+
+
+    /* Đã nộp */
+
+    .attempt-status--submitted {
+        color: #b45309;
+        background: #fffbeb;
+    }
+
+    .attempt-status--submitted i {
+        color: #d97706;
+    }
+
+
+    /* Đã chấm */
+
+    .attempt-status--graded {
+        color: #15803d;
+        background: #f0fdf4;
+    }
+
+    .attempt-status--graded i {
+        color: #16a34a;
+    }
+
+
+    /* =========================================================
+   SCORE
+   ========================================================= */
+
+    .student-score {
+        display: inline-flex;
+        align-items: baseline;
+
+        gap: 3px;
+    }
+
+    .student-score strong {
+        color: var(--attempt-primary-dark);
+
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .student-score span {
+        color: #94a3b8;
+
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .student-score--empty {
+        color: #cbd5e1;
+
+        font-size: 16px;
+    }
+
+
+    /* =========================================================
+   EMPTY
+   ========================================================= */
+
+    .student-attempt-empty {
+        height: 190px;
+
+        padding: 30px !important;
+
+        color: #94a3b8;
+
+        font-size: 13px;
+
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    .student-attempt-empty i {
+        display: block;
+
+        margin-bottom: 10px;
+
+        color: #cbd5e1;
+
+        font-size: 28px;
+    }
+
+
+    /* =========================================================
+   ERROR
+   ========================================================= */
+
+    .student-attempt-error {
+        padding: 15px 17px;
+
+        display: flex;
+        align-items: center;
+
+        gap: 9px;
+
+        border: 1px solid #fecaca;
+        border-radius: 12px;
+
+        color: #b91c1c;
+        background: #fef2f2;
+
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+   LOADING / SPINNER
+   ========================================================= */
+
+    @keyframes attemptSpin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+
+    /* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+    @media (max-width: 1100px) {
+
+        .student-attempt-page {
+            padding: 24px;
+        }
+
+        .student-attempt-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+
+    @media (max-width: 700px) {
+
+        .student-attempt-page {
+            padding: 18px;
+        }
+
+        .student-attempt-header h1 {
+            font-size: 23px;
+        }
+
+        .student-attempt-summary {
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .student-attempt-summary-card {
+            min-height: 84px;
+
+            padding: 15px;
+        }
+
+        .student-attempt-summary-card strong {
+            font-size: 21px;
+        }
+
+        .student-attempt-card {
+            border-radius: 13px;
+        }
+
+        .student-attempt-card__header {
+            padding: 16px 17px;
+        }
+
+        .student-attempt-table th {
+            padding: 0 16px;
+        }
+
+        .student-attempt-table td {
+            padding: 12px 16px;
+        }
+    }
+
+
+    @media (max-width: 480px) {
+
+        .student-attempt-page {
+            padding: 14px;
+        }
+
+        .student-attempt-summary {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .student-attempt-summary-card {
+            padding: 13px;
+        }
+
+        .student-attempt-summary-card span {
+            font-size: 10px;
+        }
+
+        .student-attempt-summary-card strong {
+            font-size: 20px;
+        }
+
+        .student-attempt-header {
+            margin-bottom: 20px;
+        }
+
+        .student-attempt-header h1 {
+            font-size: 21px;
+        }
+
+        .student-attempt-header p {
+            font-size: 12px;
+        }
+    }
+    /* =========================================================
+   EXPORT GRADE PDF BUTTON
+   ========================================================= */
+
+.student-attempt-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    border: 1px solid #f1caca;
+    border-radius: 9px;
+
+    color: #b42318;
+    background: #fff5f5;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.student-attempt-export-btn i {
+    font-size: 15px;
+}
+
+.student-attempt-export-btn:hover {
+    color: #991b1b;
+    background: #feecec;
+    border-color: #e9aaaa;
+
+    transform: translateY(-1px);
+
+    text-decoration: none;
+}
+
+.student-attempt-export-btn:active {
+    transform: translateY(0);
+}
+
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .student-attempt-card__header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .student-attempt-export-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .student-attempt-export-btn span {
+        display: none;
     }
 }
 </style>
@@ -725,6 +793,7 @@
 
         <div class="student-attempt-card__header">
 
+            <!-- Thông tin danh sách sinh viên -->
             <div>
                 <h2>
                     Sinh viên
@@ -734,6 +803,13 @@
                     {{totalStudents}} sinh viên
                 </span>
             </div>
+
+            <!-- Nút xuất PDF bảng điểm -->
+            <a href="/teacher/assignment/applications/{{assignmentApplicationId}}/class-sections/{{classSectionId}}/grades/pdf"
+                class="student-attempt-export-btn">
+                <i class="fa-light fa-file-pdf"></i>
+                <span>Xuất PDF bảng điểm</span>
+            </a>
 
         </div>
 

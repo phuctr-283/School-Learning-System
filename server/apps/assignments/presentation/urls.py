@@ -49,7 +49,16 @@ from apps.assignments.presentation.views.update_assignment_view import UpdateAss
 from apps.assignments.presentation.views.get_student_assignment_attempt_view import (
     GetStudentAssignmentAttemptsView,
 )
+from apps.assignments.presentation.views.export_assignment_pdf_view import (
+    ExportAssignmentPdfView,
+)
+from apps.assignments.presentation.views.export_assignment_grade_pdf_view import (
+    ExportAssignmentGradePdfView,
+)
 urlpatterns = [
+    # ==========================================
+    # 1. CREATE / LIST ASSIGNMENTS
+    # ==========================================
     path(
         "create/",
         CreateAssignmentView.as_view(),
@@ -65,6 +74,10 @@ urlpatterns = [
         GetAssignmentsBySubjectView.as_view(),
         name="assignments-by-subject",
     ),
+
+    # ==========================================
+    # 2. ASSIGNMENT APPLICATIONS
+    # ==========================================
     path(
         "apply/",
         ApplyAssignmentView.as_view(),
@@ -76,6 +89,40 @@ urlpatterns = [
         name="get-assignment-applications",
     ),
     path(
+        "applications/<str:assignment_application_id>/class-sections/"
+        "<str:class_section_id>/status/",
+        UpdateAssignmentApplicationClassSectionStatusView.as_view(),
+        name="update-assignment-application-class-section-status",
+    ),
+
+    # ==========================================
+    # 3. EXPORT PDF
+    # ==========================================
+    path(
+        "assignments/<str:assignment_id>/pdf/",
+        ExportAssignmentPdfView.as_view(),
+        name="assignment-pdf",
+    ),
+    path(
+        "applications/<str:assignment_application_id>/"
+        "class-sections/<str:class_section_id>/grades/pdf/",
+        ExportAssignmentGradePdfView.as_view(),
+        name="export-assignment-grade-pdf",
+    ),
+
+    # ==========================================
+    # 4. ASSIGNMENT STUDENT ATTEMPTS
+    # ==========================================
+    path(
+        "assignments/student-attempts/",
+        GetStudentAssignmentAttemptsView.as_view(),
+        name="get-student-assignment-attempts",
+    ),
+
+    # ==========================================
+    # 5. STUDENT ASSIGNMENT
+    # ==========================================
+    path(
         "student/qr/verify/",
         VerifyStudentAssignmentQrView.as_view(),
         name="verify-student-assignment-qr",
@@ -83,57 +130,57 @@ urlpatterns = [
     path(
         "student/take/",
         GetStudentAssignmentView.as_view(
-            get_use_case=(get_student_assignment_use_case())
+            get_use_case=get_student_assignment_use_case(),
         ),
         name="student-assignment-take",
     ),
     path(
         "student/take/save/",
         SaveStudentAssignmentView.as_view(
-            save_use_case=(get_save_student_assignment_use_case())
+            save_use_case=get_save_student_assignment_use_case(),
         ),
         name="student-assignment-save",
     ),
     path(
         "student/take/submit/",
         SubmitStudentAssignmentView.as_view(
-            submit_use_case=(get_submit_student_assignment_use_case())
+            submit_use_case=get_submit_student_assignment_use_case(),
         ),
         name="student-assignment-submit",
     ),
     path(
-    "assignments/student-attempts/",
-    GetStudentAssignmentAttemptsView.as_view(),
-    name="get-student-assignment-attempts",
-),
+        "student/applications/class-sections/<str:class_section_id>/"
+        "lessons/<str:lesson_id>/",
+        GetStudentAssignmentApplicationView.as_view(),
+        name="student-assignment-applications",
+    ),
+    path(
+        "student/assignments/<str:assignment_application_id>/history/"
+        "<str:class_section_id>/student/<str:student_id>/",
+        GetStudentAssignmentHistoryView.as_view(),
+        name="student-assignment-history",
+    ),
+
+    # ==========================================
+    # 6. ASSIGNMENT DETAIL / UPDATE
+    # ==========================================
+    path(
+        "assignments/<str:assignment_id>/update/",
+        UpdateAssignmentView.as_view(),
+        name="update-assignment",
+    ),
     path(
         "assignments/<str:assignment_id>/",
         GetAssignmentByIdView.as_view(),
         name="get-assignment-by-id",
     ),
-    path(
-    "assignments/<str:assignment_id>/update/",
-    UpdateAssignmentView.as_view(),
-    name="update-assignment",
-),
+
+    # ==========================================
+    # 7. GENERAL ASSIGNMENT CONTENT
+    # ==========================================
     path(
         "<str:assignment_id>/",
         GetAssignmentContentView.as_view(),
         name="get-assignment-content",
-    ),
-    path(
-        "applications/<str:assignment_application_id>/class-sections/<str:class_section_id>/status/",
-        UpdateAssignmentApplicationClassSectionStatusView.as_view(),
-        name="update-assignment-application-class-section-status",
-    ),
-    path(
-        "student/applications/class-sections/<str:class_section_id>/lessons/<str:lesson_id>/",
-        GetStudentAssignmentApplicationView.as_view(),
-        name="student-assignment-applications",
-    ),
-    path(
-        "student/assignments/<str:assignment_application_id>/history/<str:class_section_id>/student/<str:student_id>/",
-        GetStudentAssignmentHistoryView.as_view(),
-        name="student-assignment-history",
     ),
 ]

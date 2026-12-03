@@ -64,12 +64,12 @@ jobs:
 
       - name: Deploy to VPS
         run: |
-          ssh -i ~/.ssh/deploy_key ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} << EOF
+          ssh -p ${{ secrets.SERVER_PORT }} -i ~/.ssh/deploy_key ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} << EOF
             echo "1. Sign in GHCR on VPS to pull image docker ..."
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
             echo "2. Come in target folder ..."
-            cd ~/ThayTruong/school_learning_system
+            cd /opt/deploy/school_learning_system
 
             echo "3. Pull new code and restart ..."
             docker compose pull

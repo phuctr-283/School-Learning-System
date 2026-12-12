@@ -8,7 +8,11 @@ WORKDIR /app
 RUN addgroup --system appgroup && adduser --system --group appuser
 
 # Cài đặt chứng chỉ SSL hệ thống
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    fontconfig \
+    fonts-dejavu-core \
+    && fc-cache -f -v \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

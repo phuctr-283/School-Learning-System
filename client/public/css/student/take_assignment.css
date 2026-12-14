@@ -1898,3 +1898,162 @@
     max-width: 100%;
   }
 }
+
+/* =========================================
+   DRAG AND DROP - TEMPLATE
+========================================= */
+
+.drag-question {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.drag-question__template-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.drag-question__template {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  line-height: 2;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Ô khuyết luôn chiếm một dòng */
+
+.blank-gap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+
+  margin: 10px 0;
+  padding: 10px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px dashed var(--border-color, #cbd5e1);
+  border-radius: 8px;
+
+  background: var(--surface-secondary, #f8fafc);
+
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.blank-gap:hover {
+  border-color: var(--primary-color, #782f43);
+}
+
+.blank-gap.is-filled {
+  border-style: solid;
+  border-color: var(--primary-color, #782f43);
+  background: var(--surface-secondary, #fff);
+}
+
+.blank-gap__placeholder {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.blank-gap__value {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  line-height: 1.6;
+}
+
+/* =========================================
+   DRAG AND DROP - OPTIONS
+========================================= */
+
+.drag-question__options-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.drag-question__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.drag-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+
+  padding: 12px 14px;
+  box-sizing: border-box;
+
+  white-space: normal;
+  text-align: left;
+
+  overflow: hidden;
+}
+
+.drag-option__text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  line-height: 1.6;
+}
+
+.drag-option > i {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* Đáp án đã được sử dụng */
+
+.drag-option.is-used {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .drag-question__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blank-gap {
+    min-height: 46px;
+  }
+}

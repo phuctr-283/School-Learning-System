@@ -343,32 +343,34 @@ function initializeAssignment() {
     restoreDragAnswer(card, saved[card.dataset.questionId]);
   }
 
-  function renderTemplateWithGaps(container, template) {
-    container.innerHTML = "";
+  
+function renderTemplateWithGaps(container, template) {
+  container.innerHTML = "";
 
-    const parts = template.split(/_{3,}/);
+  const parts = template.split(/_{3,}/);
 
-    parts.forEach((part, index) => {
-      container.appendChild(document.createTextNode(part));
+  parts.forEach((part, index) => {
+    container.appendChild(document.createTextNode(part));
 
-      if (index < parts.length - 1) {
-        const gap = document.createElement("button");
+    if (index < parts.length - 1) {
+      const gap = document.createElement("button");
 
-        gap.type = "button";
-        gap.className = "blank-gap";
+      gap.type = "button";
+      gap.className = "blank-gap";
 
-        gap.dataset.gapIndex = String(index);
+      gap.dataset.gapIndex = String(index);
 
-        gap.innerHTML = `
-            <span class="blank-gap__placeholder">
-              Chọn đáp án
-            </span>
-          `;
+      gap.innerHTML = `
+        <span class="blank-gap__placeholder">
+          Chọn đáp án
+        </span>
+      `;
 
-        container.appendChild(gap);
-      }
-    });
-  }
+      container.appendChild(gap);
+    }
+  });
+}
+
 
   function setGapValue(gap, option) {
     gap.dataset.optionId = option.dataset.optionId;

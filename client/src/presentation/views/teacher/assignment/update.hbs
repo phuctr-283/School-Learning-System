@@ -358,31 +358,16 @@
 
       function normalizeQuestion(question = {}) {
         return {
-          question_type:
-            String(
-              question.question_type ??
-              question.questionType ??
-              QUESTION_TYPES.MULTIPLE_CHOICE,
-            ).trim(),
+          question_type: String(
+            question.question_type ||
+            question.questionType ||
+            QUESTION_TYPES.MULTIPLE_CHOICE
+          ).trim(),
 
-          question:
-            String(
-              question.question ?? "",
-            ),
-
-          content:
-            String(
-              question.content ?? "",
-            ),
-
-          answer:
-            String(
-              question.answer ?? "",
-            ),
-
-          score:
-            question.score ??
-            "",
+          question: String(question.question ?? ""),
+          content: String(question.content ?? ""),
+          answer: String(question.answer ?? ""),
+          score: question.score ?? "",
         };
       }
 

@@ -245,14 +245,13 @@ class AssignmentController {
       // =========================================================
 
       questions = questions.map((question) => ({
-        question_type: question?.question_type ?? question?.questionType ?? "",
+        question_type: String(
+          question?.question_type || question?.questionType || "",
+        ).trim(),
 
         question: question?.question ?? "",
-
         content: question?.content ?? "",
-
         answer: question?.answer ?? "",
-
         score: question?.score ?? "",
       }));
 

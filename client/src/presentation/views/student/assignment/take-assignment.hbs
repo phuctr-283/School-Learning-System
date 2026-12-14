@@ -321,8 +321,9 @@
 
                     <button type="button" class="drag-option" data-option-id="{{option_id}}">
 
-                      <span class="drag-option__text">
-                        {{{content}}}
+                      <span class="drag-option__text" data-markdown data-markdown-mode="inline"
+                        data-markdown-source="{{content}}">
+                        {{content}}
                       </span>
 
                       <i class="fa-light fa-plus"></i>

@@ -25,7 +25,7 @@ from apps.assignments.application.services.assignment_score_service import (
 
 class QuestionParserService:
 
-    OPTION_PREFIX_PATTERN = re.compile(r"^\s*([A-Da-d])(?:[\.\)])\s*(.*)$")
+    OPTION_PREFIX_PATTERN = re.compile(r"^\s*([A-Da-d])[\.\)]\s*(.*)$")
 
     @classmethod
     def parse_questions(
@@ -107,7 +107,11 @@ class QuestionParserService:
             question_order,
         )
 
-        raw_options = [line.strip() for line in answer.splitlines() if line.strip()]
+        raw_options = [
+            line.rstrip()
+            for line in answer.splitlines()
+            if line.strip()
+        ]
 
         if question_type == "multiple_choice":
             return cls.parse_multiple_choice(

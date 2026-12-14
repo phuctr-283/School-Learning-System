@@ -343,48 +343,56 @@ function initializeAssignment() {
     restoreDragAnswer(card, saved[card.dataset.questionId]);
   }
 
-  
-function renderTemplateWithGaps(container, template) {
-  container.innerHTML = "";
+  function renderTemplateWithGaps(container, template) {
+    container.innerHTML = "";
 
-  const parts = template.split(/_{3,}/);
+    const parts = template.split(/_{3,}/);
 
-  parts.forEach((part, index) => {
-    container.appendChild(document.createTextNode(part));
+    parts.forEach((part, index) => {
+      container.appendChild(document.createTextNode(part));
 
-    if (index < parts.length - 1) {
-      const gap = document.createElement("button");
+      if (index < parts.length - 1) {
+        const gap = document.createElement("button");
 
-      gap.type = "button";
-      gap.className = "blank-gap";
+        gap.type = "button";
+        gap.className = "blank-gap";
 
-      gap.dataset.gapIndex = String(index);
+        gap.dataset.gapIndex = String(index);
 
-      gap.innerHTML = `
+        gap.innerHTML = `
         <span class="blank-gap__placeholder">
           Chọn đáp án
         </span>
       `;
 
-      container.appendChild(gap);
-    }
-  });
-}
-
+        container.appendChild(gap);
+      }
+    });
+  }
 
   function setGapValue(gap, option) {
     gap.dataset.optionId = option.dataset.optionId;
 
     gap.classList.add("is-filled");
 
+    const textElement = option.querySelector(".drag-option__text");
+
+    const markdownSource =
+      textElement?.dataset.markdownSource ||
+      textElement?.textContent ||
+      option.textContent;
+
     gap.innerHTML = `
-      <span class="blank-gap__value">
-        ${escapeHtml(
-          option.querySelector(".drag-option__text")?.textContent ||
-            option.textContent,
-        )}
-      </span>
-    `;
+    <span class="blank-gap__value" data-markdown data-markdown-mode="inline">
+      ${escapeHtml(markdownSource)}
+    </span>
+  `;
+
+    const valueElement = gap.querySelector(".blank-gap__value");
+
+    if (valueElement) {
+      valueElement.innerHTML = markdownToSafeHtml(markdownSource, true);
+    }
 
     option.classList.add("is-used");
   }

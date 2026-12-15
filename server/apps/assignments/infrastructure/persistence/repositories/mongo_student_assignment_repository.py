@@ -378,11 +378,9 @@ class MongoStudentAssignmentRepository(
         assignment,
         answers,
     ):
+        import re
 
-        if not isinstance(
-            answers,
-            dict,
-        ):
+        if not isinstance(answers, dict):
             return {}
 
         valid_questions = {
@@ -393,7 +391,6 @@ class MongoStudentAssignmentRepository(
         result = {}
 
         for question_id, value in answers.items():
-
             question = valid_questions.get(str(question_id))
 
             if question is None:
@@ -406,36 +403,24 @@ class MongoStudentAssignmentRepository(
             }
 
             if question_type == "multiple_choice":
-
                 value = self._normalize_answer(value)
 
                 if value is not None and str(value) in valid_option_ids:
                     result[str(question_id)] = str(value)
 
-            elif question_type in (
-                "ordering",
-                "drag_and_drop",
-            ):
-
+            elif question_type in ("ordering", "drag_and_drop"):
                 value = self._normalize_answer(value)
 
-                if not isinstance(
-                    value,
-                    list,
-                ):
+                if not isinstance(value, list):
                     continue
 
                 clean_values = []
-
                 used_options = set()
 
                 for option_id in value:
-
                     if option_id is None:
-
                         if question_type == "drag_and_drop":
                             clean_values.append(None)
-
                         continue
 
                     option_id = str(option_id)
@@ -447,14 +432,19 @@ class MongoStudentAssignmentRepository(
                         continue
 
                     used_options.add(option_id)
-
                     clean_values.append(option_id)
 
                 if question_type == "drag_and_drop":
-
                     blank_count = int(question.blank_count or 0)
+                    # Fallback: Tự đếm số cụm từ 3 dấu gạch dưới (___) trong content nếu DB chưa lưu blank_count
+                    if blank_count <= 0 and question.content:
+                        blank_count = len(re.findall(r"_{3,}", str(question.content)))
+                    # Fallback 2: Lấy theo số lượng đáp án đúng trong DB
+                    if blank_count <= 0 and question.answer:
+                        blank_count = len(question.answer.correct_order_option_ids or [])
 
-                    clean_values = clean_values[:blank_count]
+                    if blank_count > 0:
+                        clean_values = clean_values[:blank_count]
 
                 result[str(question_id)] = clean_values
 
@@ -1105,10 +1095,12 @@ class MongoStudentAssignmentRepository(
         correct_option_ids = set()
 
         if question.answer is not None:
-
+            # Ưu tiên lấy từ correct_option_ids để hiển thị lịch sử; gộp thêm correct_order_option_ids nếu có
+            raw_ids = list(question.answer.correct_option_ids or []) + list(
+                question.answer.correct_order_option_ids or []
+            )
             correct_option_ids = {
-                str(option_id)
-                for option_id in (question.answer.correct_option_ids or [])
+                str(option_id) for option_id in raw_ids if option_id is not None
             }
 
         selected_option_ids = self._get_selected_option_ids(
@@ -1122,14 +1114,10 @@ class MongoStudentAssignmentRepository(
             question.options or [],
             key=lambda item: item.order,
         ):
-
             option_id = str(option.option_id)
             is_correct = option_id in correct_option_ids
-
             is_selected = option_id in selected_option_ids
-
             is_selected_correct = is_selected and is_correct
-
             is_selected_wrong = is_selected and not is_correct
 
             options.append(
@@ -1138,8 +1126,8 @@ class MongoStudentAssignmentRepository(
                     content=option.content,
                     is_correct=is_correct,
                     is_selected=is_selected,
-                    is_selected_correct=(is_selected_correct),
-                    is_selected_wrong=(is_selected_wrong),
+                    is_selected_correct=is_selected_correct,
+                    is_selected_wrong=is_selected_wrong,
                 )
             )
 

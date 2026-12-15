@@ -303,16 +303,14 @@
 
                 <div class="drag-question__template-wrap">
 
-                  <div class="drag-question__template" data-template-source>
-                    {{content}}
-                  </div>
+                  <div class="drag-question__template" data-template-source>{{{content}}}</div>
 
                 </div>
 
                 <div class="drag-question__options-wrap">
 
                   <div class="question-control-label">
-                    <span>Đáp án</span>
+                    <span>Đáp án (có thể có đáp án nhiễu)</span>
                   </div>
 
                   <div class="drag-question__options">
@@ -323,7 +321,7 @@
 
                       <span class="drag-option__text" data-markdown data-markdown-mode="inline"
                         data-markdown-source="{{content}}">
-                        {{content}}
+                        {{{content}}}
                       </span>
 
                       <i class="fa-light fa-plus"></i>

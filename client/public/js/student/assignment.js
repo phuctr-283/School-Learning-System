@@ -274,9 +274,13 @@ function initializeAssignment() {
 
   function initializeMultipleChoice(card, saved) {
     const questionId = card.dataset.questionId;
+    const optionsContainer = card.querySelector(".question-options");
+
+    if (card.dataset.shuffleOptions === "true" && optionsContainer) {
+      shuffleChildren(optionsContainer);
+    }
 
     const radios = Array.from(card.querySelectorAll('input[type="radio"]'));
-
     const savedValue = normalizeSavedAnswer(saved[questionId]);
 
     if (typeof savedValue === "string") {
@@ -290,7 +294,6 @@ function initializeAssignment() {
     radios.forEach((radio) => {
       radio.addEventListener("change", () => {
         updateProgress(cards);
-
         scheduleSave();
       });
     });
@@ -298,6 +301,11 @@ function initializeAssignment() {
 
   function initializeDragAndDrop(card, saved) {
     const template = card.querySelector("[data-template-source]");
+    const optionsContainer = card.querySelector(".drag-question__options");
+
+    if (card.dataset.shuffleOptions === "true" && optionsContainer) {
+      shuffleChildren(optionsContainer);
+    }
 
     const options = Array.from(card.querySelectorAll(".drag-option"));
 
@@ -323,9 +331,7 @@ function initializeAssignment() {
         }
 
         setGapValue(gap, option);
-
         updateProgress(cards);
-
         scheduleSave();
       });
     });
@@ -333,9 +339,7 @@ function initializeAssignment() {
     gaps.forEach((gap) => {
       gap.addEventListener("click", () => {
         clearGapValue(gap, card);
-
         updateProgress(cards);
-
         scheduleSave();
       });
     });
@@ -372,7 +376,6 @@ function initializeAssignment() {
 
   function setGapValue(gap, option) {
     gap.dataset.optionId = option.dataset.optionId;
-
     gap.classList.add("is-filled");
 
     const textElement = option.querySelector(".drag-option__text");
@@ -383,15 +386,18 @@ function initializeAssignment() {
       option.textContent;
 
     gap.innerHTML = `
-    <span class="blank-gap__value" data-markdown data-markdown-mode="inline">
-      ${escapeHtml(markdownSource)}
-    </span>
-  `;
+      <span class="blank-gap__value" data-markdown data-markdown-mode="inline">
+        ${escapeHtml(markdownSource)}
+      </span>
+    `;
 
     const valueElement = gap.querySelector(".blank-gap__value");
 
     if (valueElement) {
-      valueElement.innerHTML = markdownToSafeHtml(markdownSource, true);
+      valueElement.innerHTML =
+        typeof markdownToSafeHtml === "function"
+          ? markdownToSafeHtml(markdownSource, true)
+          : escapeHtml(markdownSource);
     }
 
     option.classList.add("is-used");
@@ -455,11 +461,14 @@ function initializeAssignment() {
 
   function initializeOrdering(card, saved) {
     const source = card.querySelector("[data-ordering-source]");
-
     const answer = card.querySelector("[data-ordering-answer]");
 
     if (!source || !answer) {
       return;
+    }
+
+    if (card.dataset.shuffleOptions === "true") {
+      shuffleChildren(source);
     }
 
     source.addEventListener("click", (event) => {
@@ -470,11 +479,8 @@ function initializeAssignment() {
       }
 
       answer.appendChild(item);
-
       updateOrderingNumbers(card);
-
       updateProgress(cards);
-
       scheduleSave();
     });
 
@@ -486,11 +492,8 @@ function initializeAssignment() {
       }
 
       source.appendChild(item);
-
       updateOrderingNumbers(card);
-
       updateProgress(cards);
-
       scheduleSave();
     });
 
